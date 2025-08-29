@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos</title>
+    <link rel="stylesheet" href="./src/css/index.css"> <!-- Link para o CSS -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database.js"></script>
+</head>
+<body>
+    <h1>Eventos</h1>
+    <div id="eventos-container"></div>
+
+    <script src="./painel-admin/script/firebase-config.js"></script>
+
+<!-- Modal de login -->
+<div id="loginModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; 
+    background: rgba(0,0,0,0.7); justify-content:center; align-items:center;">
+  <div style="background:white; padding:20px; border-radius:8px; width:300px;">
+    <h2>Login Professor</h2>
+    <input type="text" id="cpf" placeholder="CPF" style="width:100%; margin-bottom:10px;"><br>
+    <input type="password" id="senha" placeholder="Senha" style="width:100%; margin-bottom:10px;"><br>
+    <button id="loginBtn">Entrar</button>
+    <p id="bemVindo" style="color:green; display:none;"></p>
+  </div>
+</div>
+
+<script>
+// Simulação de base de professores
+const professores = [
+    { cpf: '12345678901', nome: 'André Silva' },
+    { cpf: '14833954990', nome: 'Marcos Rodrigues' }
+];
+
+// Função para validar CPF (apenas verifica se tem 11 números, ideal para testes)
+function validarCPF(cpf) {
+    cpf = cpf.replace(/[^\d]+/g,''); // remove tudo que não for número
+    return cpf.length === 11;
+}
+
+// Abrir modal com Ctrl + I e bloquear outros atalhos
+document.addEventListener('keydown', function(event) {
+    const target = event.target;
+    const focoInput = target.tagName === 'INPUT' || target.tagName === 'TEXTAREA';
+
+    if(event.ctrlKey && event.key.toLowerCase() === 'i') {
+        event.preventDefault();
+        document.getElementById('loginModal').style.display = 'flex';
+        return;
+    }
+
+    if(!focoInput) {
+        event.preventDefault();
+    }
+});
+
+// Mostrar mensagem de bem-vindo ao digitar CPF
+document.getElementById('cpf').addEventListener('input', function() {
+    const cpf = this.value.replace(/[^\d]+/g,'');
+    const prof = professores.find(p => p.cpf === cpf);
+
+    if(validarCPF(cpf) && prof) {
+        const msg = document.getElementById('bemVindo');
+        msg.style.display = 'block';
+        msg.textContent = `Bem-vindo, ${prof.nome}!`;
+    } else {
+        document.getElementById('bemVindo').style.display = 'none';
+    }
+});
+
+// Login
+document.getElementById('loginBtn').addEventListener('click', function() {
+    const cpf = document.getElementById('cpf').value.replace(/[^\d]+/g,'');
+    const senha = document.getElementById('senha').value;
+    const prof = professores.find(p => p.cpf === cpf);
+
+    if(!prof) { alert("CPF inválido"); return; }
+
+    if(senha === "123admin") {
+        alert("Você está usando a senha padrão, precisa trocar agora!");
+        window.location.href = "/troca-senha.html?cpf=" + cpf;
+        return;
+    }
+
+    alert(`Login realizado com sucesso! Bem-vindo, ${prof.nome}`);
+    document.getElementById('loginModal').style.display = 'none';
+    window.location.href = "/dashboard.html";
+});
+</script>
+
+</body>
+</html>

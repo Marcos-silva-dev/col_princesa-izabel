@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./src/css/index.css"> <!-- Link para o CSS -->
+    <title>Sobre Nós - Colégio Princesa Izabel</title>
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header>
+        <span style="color: white; font-size: 24px; font-weight: bold;">Princesa Izabel</span>
+        <img src="./public/img/princesaizabellogo.png" alt="Logo da Escola">
+        <div class="menu-hamburguer" id="menu-hamburguer" onclick="toggleMenu()">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <nav id="nav-menu">
+            <ul>
+                <li><a href="./index.html">Início</a></li>
+                <li><a href="./sobre.html">Sobre Nós</a></li>
+                <li><a href="./cursos.html">Cursos</a></li>
+                <li><a href="./ppp.html">PPP</a></li>
+                <li><a href="./regimento.html">Regimento Escolar</a></li>
+                <li><a href="./matricula.html">Matrícula</a></li>
+                <li><a href="./contato.html">Contato</a></li>
+            </ul>
+        </nav>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Pesquisar...">
+            <div id="searchResults" class="search-results"></div>
+        </div>
+    </header>
+
+    <!-- Corpo Principal -->
+    <main>
+        <section class="apresentacao">
+            <h1>Sobre Nós</h1>
+            <p>adicionar história do colégio</p>
+        </section>
+
+        <section class="missao">
+            <h2>Nossa Missão</h2>
+            <p>Adicionar missão</p>
+        </section>
+
+        <section class="visao">
+            <h2>Nossa Visão</h2>
+            <p>Adicionar Visão</p>
+        </section>
+
+        <section class="valores">
+            <h2>Nossos Valores</h2>
+            <ul>
+               <li>adicionar valores</li>
+            </ul>
+        </section>
+
+        <section class="equipe">
+            <h2>Nossa Equipe</h2>
+            <div class="diretoria">
+                <h3>Diretora</h3>
+                <img src="./img/diretora.jpg" alt="Foto da Diretora" style="width: 100%; max-width: 200px; border-radius: 8px; margin-bottom: 10px;">
+                <p>Rosângela Galeo</p>
+            </div>
+            <div class="vice-diretores">
+                <h3>Vice-Diretores</h3>
+                <div class="vice-diretor">
+                    <img src="./img/vice1.jpg" alt="Foto do Vice-Diretor 1" style="width: 100%; max-width: 200px; border-radius: 8px; margin-bottom: 10px;">
+                    <p>Gislene</p>
+                </div>
+                <div class="vice-diretor">
+                    <img src="./img/vice2.jpg" alt="Foto do Vice-Diretor 2" style="width: 100%; max-width: 200px; border-radius: 8px; margin-bottom: 10px;">
+                    <p>Marcos Cezar</p>
+                </div>
+            </div>
+            <div class="pedagogas">
+                <h3>Pedagogas</h3>
+                <div class="pedagoga">
+                    <img src="./img/pedagoga1.jpg" alt="Foto da Pedagoga 1" style="width: 100%; max-width: 200px; border-radius: 8px; margin-bottom: 10px;">
+                    <p>Luciene</p>
+                </div>
+                <div class="pedagoga">
+                    <img src="./img/pedagoga2.jpg" alt="Foto da Pedagoga 2" style="width: 100%; max-width: 200px; border-radius: 8px; margin-bottom: 10px;">
+                    <p>Karen</p>
+                </div>
+                <div class="pedagoga">
+                    <img src="./img/pedagoga2.jpg" alt="Foto da Pedagoga 2" style="width: 100%; max-width: 200px; border-radius: 8px; margin-bottom: 10px;">
+                    <p>Denise</p>
+                    <div class="pedagoga">
+                    <img src="./img/pedagoga2.jpg" alt="Foto da Pedagoga 2" style="width: 100%; max-width: 200px; border-radius: 8px; margin-bottom: 10px;">
+                    <p>Gleivan</p>
+                </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+ <footer>
+    <div class="content-wrapper">
+        <div class="logos-row">
+            <img src="./public/img/SEED - Educação - Horizontal_negativa.png" alt="Logo do Colégio Estadual Princesa Izabel">
+            <img src="./public/img/_EDUCAÇÃO_4.png" alt="Logotipo da Secretaria de Educação">
+        </div>
+        <p>&copy; 2025 Colégio Estadual Princesa Izabel. Todos os direitos reservados.</p>
+    </div>
+</footer>
+     
+<!-- Modal de login -->
+<div id="loginModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; 
+    background: rgba(0,0,0,0.7); justify-content:center; align-items:center;">
+  <div style="background:white; padding:20px; border-radius:8px; width:300px;">
+    <h2>Login Professor</h2>
+    <input type="text" id="cpf" placeholder="CPF" style="width:100%; margin-bottom:10px;"><br>
+    <input type="password" id="senha" placeholder="Senha" style="width:100%; margin-bottom:10px;"><br>
+    <button id="loginBtn">Entrar</button>
+    <p id="bemVindo" style="color:green; display:none;"></p>
+  </div>
+</div>
+
+
+     <!-- Ícone do Chatbot -->
+    <div class="chatbot-icon" id="chatbot-icon" onclick="toggleChatbot()">💬</div>
+    <!-- Janela do Chatbot -->
+    <div class="chatbot-window" id="chatbot-window">
+        <div class="chatbot-header">
+            <span>Chatbot</span>
+            <span class="chatbot-close" onclick="toggleChatbot()">✖</span>
+        </div>
+        <div class="chat-log" id="chat-log"></div>
+        <input type="text" class="chat-input" id="chat-input" placeholder="Digite sua mensagem...">
+    </div>
+
+    <script src="./src/scripts/script.js"></script>
+    <script src="./src/scripts/pesquisa.js"></script>
+    <script src="./src/scripts/chatbot.js"></script>
+    <script src="./src/scripts/login.js"></script>
+</body>
+</html>

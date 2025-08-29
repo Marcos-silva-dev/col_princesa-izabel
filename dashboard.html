@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard do Professor • CEPI</title>
+  <link rel="stylesheet" href="./src/css/dashboard.css" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="./public/img/princesaizabellogo.png" alt="CEPI" />
+      <span>Dashboard do Professor</span>
+    </div>
+    <div class="top-actions">
+      <button id="newPostBtn" class="btn primary">+ Nova postagem (Ctrl+I)</button>
+      <div class="user-area" id="userArea">
+        <img class="avatar" src="./public/img/teacher.png" alt="Professor" />
+        <span id="userName">Conectar</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <nav>
+        <h4>Menu</h4>
+        <a href="#" class="active" id="menuDashboard">📊 Visão Geral</a>
+        <a href="./minhas-postagens.html" id="menuMinhasPostagens">🗂️ Minhas Postagens</a>
+        <a href="#" id="menuAjuda">❓ Ajuda</a>
+      </nav>
+      <div class="tip">
+        <strong>Atalho:</strong> Pressione <kbd>Ctrl</kbd> + <kbd>I</kbd> para abrir a nova postagem.
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="content">
+      <!-- Cards KPIs -->
+      <section class="kpis" id="kpis">
+        <div class="kpi-card">
+          <span class="kpi-title">Postagens hoje</span>
+          <span class="kpi-value" id="kpiHoje">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-title">Postagens no mês</span>
+          <span class="kpi-value" id="kpiMes">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-title">Turmas</span>
+          <span class="kpi-value" id="kpiTurmas">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-title">Matérias</span>
+          <span class="kpi-value" id="kpiMaterias">0</span>
+        </div>
+      </section>
+
+      <!-- Filtro rápido -->
+      <section class="filters">
+        <div>
+          <label>Turma</label>
+          <select id="filtroTurma"></select>
+        </div>
+        <div>
+          <label>Tipo</label>
+          <select id="filtroTipo">
+            <option value="">Todos</option>
+            <option value="aviso">Aviso</option>
+            <option value="trabalho">Trabalho</option>
+            <option value="prova">Prova</option>
+          </select>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn" id="limparFiltros">Limpar filtros</button>
+      </section>
+
+      <!-- Tabela de postagens -->
+      <section class="table-section">
+        <div class="table-head">
+          <h3>Minhas Postagens</h3>
+          <div class="search">
+            <input type="text" id="busca" placeholder="Buscar por título/descrição..." />
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Tipo</th>
+                <th>Matéria</th>
+                <th>Turma</th>
+                <th>Título</th>
+                <th>Prazo</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyPostagens">
+              <!-- linhas via JS -->
+            </tbody>
+          </table>
+          <div id="emptyState" class="empty">Nenhuma postagem encontrada.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Drawer Nova Postagem -->
+  <div class="drawer" id="drawer">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h3>Nova Postagem</h3>
+        <button class="icon-btn" id="closeDrawer" title="Fechar">✖</button>
+      </div>
+
+      <form id="formPostagem" class="form">
+        <div class="grid">
+          <div class="form-control">
+            <label>Matéria</label>
+            <select id="materia" required></select>
+          </div>
+          <div class="form-control">
+            <label>Turma</label>
+            <select id="turma" required></select>
+          </div>
+          <div class="form-control">
+            <label>Tipo</label>
+            <select id="tipo" required>
+              <option value="aviso">📌 Aviso</option>
+              <option value="trabalho">📑 Trabalho</option>
+              <option value="prova">📝 Prova</option>
+            </select>
+          </div>
+          <div class="form-control">
+            <label>Prazo</label>
+            <input type="date" id="prazo" required />
+          </div>
+        </div>
+
+        <div class="form-control">
+          <label>Título</label>
+          <input type="text" id="titulo" placeholder="Ex.: Lista 02 – Cinemática" required />
+        </div>
+
+        <div class="form-control">
+          <label>Descrição</label>
+          <textarea id="descricao" rows="5" placeholder="Instruções, critérios de avaliação, anexos..."></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn" id="salvarLocal">Salvar rascunho</button>
+          <button type="submit" class="btn primary">Publicar no Classroom</button>
+        </div>
+        <small class="hint">
+          Ao publicar, a tarefa/aviso será enviada para a turma escolhida no Google Sala de Aula
+          (é necessário estar autenticado).
+        </small>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Login -->
+  <div class="modal" id="loginModal" aria-hidden="true">
+    <div class="modal-card">
+      <h3>Entrar</h3>
+      <p>Faça login para carregar suas turmas e matérias.</p>
+      <button id="loginAndre" class="btn primary">Entrar como Professor André (demo)</button>
+      <button id="loginGoogle" class="btn outline">Entrar com Google (conectar depois)</button>
+    </div>
+  </div>
+
+  <script src="./src/scripts/dashboard.js"></script>
+</body>
+</html>

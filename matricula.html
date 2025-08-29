@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./src/css/index.css"> <!-- Link para o CSS -->
+    <title>Matrícula - Colégio Princesa Izabel</title>
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header>
+        <span style="color: white; font-size: 24px; font-weight: bold;">Princesa Izabel</span>
+        <img src="./public/img/princesaizabellogo.png" alt="Logo da Escola">
+        <div class="menu-hamburguer" id="menu-hamburguer" onclick="toggleMenu()">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <nav id="nav-menu">
+            <ul>
+                <li><a href="./index.html">Início</a></li>
+                <li><a href="./sobre.html">Sobre Nós</a></li>
+                <li><a href="./cursos.html">Cursos</a></li>
+                <li><a href="./ppp.html">PPP</a></li>
+                <li><a href="./regimento.html">Regimento Escolar</a></li>
+                <li><a href="./matricula.html">Matrícula</a></li>
+                <li><a href="./contato.html">Contato</a></li>
+            </ul>
+        </nav>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Pesquisar...">
+            <div id="searchResults" class="search-results"></div>
+        </div>
+    </header>
+
+    <!-- Corpo Principal -->
+    <main>
+        <section class="matricula">
+            <h1>Matrícula</h1>
+            <p>Bem-vindo à página de matrícula do Colégio Estadual Princesa Izabel. Aqui, pais e responsáveis podem agendar uma conversa com nossas pedagogas, diretora e secretaria para esclarecer dúvidas e obter informações sobre o processo de matrícula.</p>
+            
+            <h2>Vídeo Explicativo</h2>
+            <p>Assista ao vídeo abaixo para aprender como realizar a matrícula:</p>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/SEU_VIDEO_ID" title="Como fazer a matrícula" frameborder="0" allowfullscreen></iframe>
+
+            <h2>Matrícula Online</h2>
+            <p>Para realizar a matrícula online, clique no botão abaixo:</p>
+            <h2>Aviso Importante</h2>
+            <p><strong>A pré-matrícula não garante vaga direta no Colégio Princesa Izabel.</strong></p>
+            <a href="https://www.areadoaluno.seed.pr.gov.br/servicosaoaluno/pages/publico/login.jsf;jsessionid=4nSbFqwJlVLbO1GRA2r9bQKpVEH66iQ5sqYcSsv9.sseed75003?dswid=6770" class="matricula-button" target="_blank">Matricula Online</a>
+
+<!--Inscrições PAS-UEM-->
+
+            <h2>Como realizar sua inscrição para o PAS ou Vestibular</h2>
+            <p>Assista ao vídeo abaixo para aprender como realizar sua inscrição:</p>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/SEU_VIDEO_ID" title="Como fazer a matrícula" frameborder="0" allowfullscreen></iframe>
+
+            <h2>PAS-UEM e Vestibulares</h2>
+            <p><strong>Para saber mais sobre o PAS-UEM e Vestibular clique abaixo</strong></p>
+            <a href="https://vestibular.uem.br/" class="matricula-button" target="_blank">Saiba Mais</a>
+
+            <h2>Agendamento de Conversa</h2>
+            <p>Para agendar uma conversa, preencha o formulário abaixo:</p>
+            <form action="./enviar_agendamento.php" method="POST">
+                <label for="nome">Nome do Responsável:</label>
+                <input type="text" id="nome" name="nome" required>
+
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="telefone">Telefone:</label>
+                <input type="tel" id="telefone" name="telefone" required>
+
+                <label for="atendente">Escolha o Atendente:</label>
+                <select id="atendente" name="atendente" onchange="atualizarHorarios()">
+                    <option value="">Selecione...</option>
+                    <option value="diretora">Diretora</option>
+                    <option value="pedagoga">Pedagoga</option>
+                    <option value="secretaria">Secretaria</option>
+                </select>
+
+                <label for="data">Data do Agendamento:</label>
+                <input type="date" id="data" name="data" required>
+
+                <label for="hora">Hora do Agendamento:</label>
+                <select id="hora" name="hora" required>
+                    <option value="">Selecione um horário</option>
+                </select>
+
+                <button type="submit">Agendar Conversa</button>
+            </form>
+
+            
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+    <div class="content-wrapper">
+        <div class="logos-row">
+            <img src="./public/img/SEED - Educação - Horizontal_negativa.png" alt="Logo do Colégio Estadual Princesa Izabel">
+            <img src="./public/img/_EDUCAÇÃO_4.png" alt="Logotipo da Secretaria de Educação">
+        </div>
+        <p>&copy; 2025 Colégio Estadual Princesa Izabel. Todos os direitos reservados.</p>
+    </div>
+</footer>
+   
+<!-- Modal de login -->
+<div id="loginModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; 
+    background: rgba(0,0,0,0.7); justify-content:center; align-items:center;">
+  <div style="background:white; padding:20px; border-radius:8px; width:300px;">
+    <h2>Login Professor</h2>
+    <input type="text" id="cpf" placeholder="CPF" style="width:100%; margin-bottom:10px;"><br>
+    <input type="password" id="senha" placeholder="Senha" style="width:100%; margin-bottom:10px;"><br>
+    <button id="loginBtn">Entrar</button>
+    <p id="bemVindo" style="color:green; display:none;"></p>
+  </div>
+</div>
+
+
+
+     <!-- Ícone do Chatbot -->
+    <div class="chatbot-icon" id="chatbot-icon" onclick="toggleChatbot()">💬</div>
+    <!-- Janela do Chatbot -->
+    <div class="chatbot-window" id="chatbot-window">
+        <div class="chatbot-header">
+            <span>Chatbot</span>
+            <span class="chatbot-close" onclick="toggleChatbot()">✖</span>
+        </div>
+        <div class="chat-log" id="chat-log"></div>
+        <input type="text" class="chat-input" id="chat-input" placeholder="Digite sua mensagem...">
+    </div>
+
+    <script src="./src/scripts/script.js"></script>
+    <script src="./src/scripts/horario.js"></script>
+    <script src="./src/scripts/pesquisa.js"></script>
+    <script src="./src/scripts/chatbot.js"></script>
+    <script src="./src/scripts/login.js"></script>
+</body>
+</html>

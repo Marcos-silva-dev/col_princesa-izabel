@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avisos - Escola Princesa Izabel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./src/css/index.css">
+    
+</head>
+<body>
+    <!-- Sidebar -->
+   <!-- Cabeçalho Fixo -->
+    <header class="logo">
+        <span style="color: white; font-size: 24px; font-weight: bold;">Princesa Izabel</span>
+        <img src="./public/img/princesaizabellogo.png" alt="Logo da Escola">
+        <div class="menu-hamburguer" id="menu-hamburguer" onclick="toggleMenu()">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <nav id="nav-menu">
+            <ul>
+                <li><a href="./sobre.html">Sobre Nós</a></li>
+                <li><a href="./cursos.html">Curso</a></li>
+                <li><a href="./ppp.html">PPP</a></li>
+                <li><a href="./regimento.html">Regimento escolar</a></li>
+                <li><a href="./matricula.html">Matrícula</a></li>
+                <li><a href="./contato.html">Contato</a></li>
+            </ul>
+        </nav>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Pesquisar...">
+            <div id="searchResults" class="search-results"></div>
+        </div>
+    </header>
+
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+        <div class="header-content">
+            <h1>📢 Avisos da Escola</h1>
+            <p>Fique por dentro de todas as novidades, eventos e informações importantes</p>
+        </div>
+
+        <div class="filter-container">
+            <button class="filter-btn active" onclick="filtrarPorCategoria('todos')">Todos</button>
+            <button class="filter-btn" onclick="filtrarPorCategoria('matricula')">Matrículas</button>
+            <button class="filter-btn" onclick="filtrarPorCategoria('evento')">Eventos</button>
+            <button class="filter-btn" onclick="filtrarPorCategoria('reuniao')">Reuniões</button>
+            <button class="filter-btn" onclick="filtrarPorCategoria('geral')">Gerais</button>
+        </div>
+
+        <div class="avisos-grid" id="avisos-container">
+            <!-- Avisos serão carregados via JavaScript -->
+        </div>
+    </main>
+
+    <script>
+        // Dados dos avisos
+        const avisos = [
+            {
+                id: 1,
+                titulo: "Período de Matrículas 2026",
+                categoria: "matricula",
+                data: "data a ser divulgada pela SEED-PR",
+                descricao: "Adicionar descrição",
+                imagem: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d577fea1-a6e2-48dc-8598-3666ff55658a.png",
+                urgente: true
+            },
+            {
+                id: 2,
+                titulo: "PAS-UEM 2025",
+                categoria: "evento",
+                data: "inscrições do dia 11/08/2025 até dia 22/09/2025",
+                descricao: "As inscrições para o PAS-UEM 2025 estão abertas! Garanta sua participação entre os dias 11 de agosto e 22 de setembro de 2025",
+                imagem: "https://vestibular.uem.br/images/60.jpg",
+                urgente: true
+            },
+            {
+                id: 3,
+                titulo: "evento 3",
+                categoria: "evento",
+                data: "sem data",
+                descricao: "adicionar descrição",
+                imagem: "#",
+                urgente: true
+            },
+            {
+                id: 4,
+               titulo: "evento 4",
+                categoria: "evento",
+                data: "sem data",
+                descricao: "adicionar descrição",
+                imagem: "#",
+                urgente: false
+            },
+            {
+                id: 5,
+                titulo: "evento 5",
+                categoria: "evento",
+                data: "sem data",
+                descricao: "adicionar descrição",
+                imagem: "#",
+                urgente: false
+            },
+            {
+                id: 6,
+                titulo: "evento 6",
+                categoria: "evento",
+                data: "sem data",
+                descricao: "adicionar descrição",
+                imagem: "#",
+                urgente: true
+            }
+        ];
+
+        // Função para carregar avisos
+        function carregarAvisos(categoria = 'todos') {
+            const container = document.getElementById('avisos-container');
+            container.innerHTML = '';
+
+            const avisosFiltrados = categoria === 'todos' 
+                ? avisos 
+                : avisos.filter(aviso => aviso.categoria === categoria);
+
+            if (avisosFiltrados.length === 0) {
+                container.innerHTML = `
+                    <div class="no-avisos">
+                        <i class="fas fa-inbox" style="font-size: 3rem; margin-bottom: 20px;"></i>
+                        <h3>Nenhum aviso encontrado</h3>
+                        <p>Não há avisos disponíveis para esta categoria no momento.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            avisosFiltrados.forEach(aviso => {
+                const card = document.createElement('div');
+                card.className = `aviso-card ${aviso.categoria}`;
+                card.innerHTML = `
+                    <div class="aviso-header">
+                        <span class="aviso-categoria categoria-${aviso.categoria}">
+                            ${aviso.categoria.charAt(0).toUpperCase() + aviso.categoria.slice(1)}
+                        </span>
+                        <span class="aviso-data">${aviso.data}</span>
+                    </div>
+                    <h3 class="aviso-titulo">${aviso.titulo}</h3>
+                    <p class="aviso-descricao">${aviso.descricao}</p>
+                    <div class="aviso-imagem">
+                        <img src="${aviso.imagem}" alt="${aviso.titulo} - ${aviso.descricao.substring(0, 100)}" onerror="this.src='https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8ac09c8f-6a59-413f-87c2-e3cb34e6f32f.png'">
+                    </div>
+                    <div class="aviso-actions">
+                        ${aviso.urgente ? '<span class="aviso-urgente"><i class="fas fa-exclamation-circle"></i> Urgente</span>' : '<span></span>'}
+                        <button class="aviso-btn" onclick="verDetalhes(${aviso.id})">
+                            <i class="fas fa-eye"></i> Ver Detalhes
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Função para filtrar por categoria
+        function filtrarPorCategoria(categoria) {
+            // Atualizar botões ativos
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Carregar avisos filtrados
+            carregarAvisos(categoria);
+        }
+
+        // Função para filtrar avisos por pesquisa
+        function filtrarAvisos() {
+            const termo = document.getElementById('searchInput').value.toLowerCase();
+            const container = document.getElementById('avisos-container');
+            container.innerHTML = '';
+
+            const avisosFiltrados = avisos.filter(aviso => 
+                aviso.titulo.toLowerCase().includes(termo) || 
+                aviso.descricao.toLowerCase().includes(termo) ||
+                aviso.categoria.includes(termo)
+            );
+
+            if (avisosFiltrados.length === 0) {
+                container.innerHTML = `
+                    <div class="no-avisos">
+                        <i class="fas fa-search" style="font-size: 3rem; margin-bottom: 20px;"></i>
+                        <h3>Nenhum resultado encontrado</h3>
+                        <p>Tente usar palavras-chave diferentes na sua pesquisa.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            avisosFiltrados.forEach(aviso => {
+                const card = document.createElement('div');
+                card.className = `aviso-card ${aviso.categoria}`;
+                card.innerHTML = `
+                    <div class="aviso-header">
+                        <span class="aviso-categoria categoria-${aviso.categoria}">
+                            ${aviso.categoria.charAt(0).toUpperCase() + aviso.categoria.slice(1)}
+                        </span>
+                        <span class="aviso-data">${aviso.data}</span>
+                    </div>
+                    <h3 class="aviso-titulo">${aviso.titulo}</h3>
+                    <p class="aviso-descricao">${aviso.descricao}</p>
+                    <div class="aviso-imagem">
+                        <img src="${aviso.imagem}" alt="${aviso.titulo} - ${aviso.descricao.substring(0, 100)}" onerror="this.src='https://placehold.co/600x400/95a5a6/ffffff?text=Imagem+Indisponível'">
+                    </div>
+                    <div class="aviso-actions">
+                        ${aviso.urgente ? '<span class="aviso-urgente"><i class="fas fa-exclamation-circle"></i> Urgente</span>' : '<span></span>'}
+                        <button class="aviso-btn" onclick="verDetalhes(${aviso.id})">
+                            <i class="fas fa-eye"></i> Ver Detalhes
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Função para ver detalhes do aviso
+        function verDetalhes(id) {
+            const aviso = avisos.find(a => a.id === id);
+            if (aviso) {
+                alert(`Detalhes do Aviso:\n\nTítulo: ${aviso.titulo}\nCategoria: ${aviso.categoria}\nData: ${aviso.data}\n\n${aviso.descricao}`);
+            }
+        }
+
+        // Função para toggle do menu hamburguer
+        function toggleMenu() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('active');
+        }
+
+        // Carregar avisos ao iniciar
+        document.addEventListener('DOMContentLoaded', function() {
+            carregarAvisos();
+        });
+
+        // Fechar menu ao clicar fora
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const menuBtn = document.getElementById('menu-hamburguer');
+            
+            if (!sidebar.contains(event.target) && !menuBtn.contains(event.target) && window.innerWidth <= 1024) {
+                sidebar.classList.remove('active');
+            }
+        });
+    </script>
+
+<!-- Modal de login -->
+<div id="loginModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; 
+    background: rgba(0,0,0,0.7); justify-content:center; align-items:center;">
+  <div style="background:white; padding:20px; border-radius:8px; width:300px;">
+    <h2>Login Professor</h2>
+    <input type="text" id="cpf" placeholder="CPF" style="width:100%; margin-bottom:10px;"><br>
+    <input type="password" id="senha" placeholder="Senha" style="width:100%; margin-bottom:10px;"><br>
+    <button id="loginBtn">Entrar</button>
+    <p id="bemVindo" style="color:green; display:none;"></p>
+  </div>
+</div>
+
+<!-- Rodapé com informações institucionais -->
+    <footer>
+        <div class="content-wrapper">
+            <div class="logos-row">
+                <img src="./public/img/SEED - Educação - Horizontal_negativa.png" alt="Logo do Colégio Estadual Princesa Izabel">
+                <img src="./public/img/_EDUCAÇÃO_4.png" alt="Logotipo da Secretaria de Educação">
+            </div>
+            <p>&copy; 2025 Colégio Estadual Princesa Izabel. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+       <!-- Ícone do Chatbot -->
+    <div class="chatbot-icon" id="chatbot-icon" onclick="toggleChatbot()">💬</div>
+    <!-- Janela do Chatbot -->
+    <div class="chatbot-window" id="chatbot-window">
+        <div class="chatbot-header">
+            <span>Chatbot</span>
+            <span class="chatbot-close" onclick="toggleChatbot()">✖</span>
+        </div>
+        <div class="chat-log" id="chat-log"></div>
+        <input type="text" class="chat-input" id="chat-input" placeholder="Digite sua mensagem...">
+    </div>
+        
+
+    <script src="./src/scripts/script.js"></script>
+    <script src="./src/scripts/pesquisa.js"></script>
+    <script src="./src/scripts/chatbot.js"></script>
+    <script src="./src/scripts/login.js"></script>
+
+</body>
+</html>
+

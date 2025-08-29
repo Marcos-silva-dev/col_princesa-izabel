@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Recuperar / Alterar Senha</title>
+  <style>
+    :root{
+      --bg:#f7f7f7;
+      --card:#ffffff;
+      --accent:#2b8098;
+      --muted:#8a8a8a;
+      --btn-outline:#bdbdbd;
+      --radius:8px;
+      font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    html,body{height:100%;margin:0;background:var(--bg);}
+    .page{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px}
+    .card{
+      width:420px;max-width:96%;background:var(--card);border-radius:6px;padding:18px 22px;box-shadow:0 6px 18px rgba(0,0,0,0.06);
+    }
+    .card h1{font-size:18px;margin:0 0 16px;color:var(--accent)}
+    label{display:block;font-size:13px;color:var(--muted);margin-top:8px}
+    .input{width:100%;padding:10px 12px;border:0;border-bottom:1px solid #dcdcdc;font-size:15px;background:transparent;outline:none}
+    .spacer{height:12px}
+    .captcha-row{display:flex;align-items:center;gap:14px;margin-top:10px}
+    .captcha-image{
+      width:260px;height:48px;background:linear-gradient(135deg,#e9e9e9,#f4f4f4);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#15607c;letter-spacing:6px;font-size:20px;box-shadow:inset 0 -6px 18px rgba(0,0,0,0.06);
+    }
+    .captcha-actions{font-size:13px;color:var(--accent);cursor:pointer}
+    .btn{display:block;width:100%;padding:12px;border-radius:28px;border:2px solid var(--btn-outline);background:transparent;margin-top:12px;font-weight:600;cursor:pointer}
+    .btn.primary{background:var(--accent);color:#fff;border:2px solid var(--accent)}
+    .btn.secondary{background:transparent;color:#3d3d3d}
+    .footer-logos{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+    .logo{height:36px;opacity:0.95}
+    .hint{font-size:13px;color:#666;margin-top:8px}
+    @media (max-width:420px){.card{padding:14px}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="card" role="main" aria-labelledby="titulo-recus">
+      <h1 id="titulo-recus">Recuperar / Alterar Senha</h1>
+
+      <form id="recuperarForm" autocomplete="off">
+        <label for="cpf">Informe o CPF <span style="color:#d00">*</span></label>
+        <input id="cpf" class="input" type="text" inputmode="numeric" placeholder="Somente números" maxlength="14" />
+
+        <label for="captchaInput" style="margin-top:12px">Digite o texto da imagem ou pressione a tecla "Ctrl" para ouvir e depois digitar:</label>
+
+        <div class="captcha-row">
+          <div class="captcha-image" id="captchaImage" aria-hidden="true">U W E 6 V 8</div>
+          <div style="flex:1;display:flex;flex-direction:column">
+            <input id="captchaInput" class="input" type="text" placeholder="Digite o texto da imagem" style="border-bottom:1px solid #dcdcdc" />
+            <a class="captcha-actions" id="novaimagem">nova imagem</a>
+          </div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <button type="button" id="proximoBtn" class="btn primary">Próximo</button>
+        <button type="button" id="voltarBtn" class="btn secondary">Voltar</button>
+
+        <p class="hint" id="mensagem" style="display:none;color:#d00;margin-top:10px"></p>
+      </form>
+
+      <div class="footer-logos">
+        <div style="display:flex;align-items:center;gap:10px">
+          <img class="logo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='36'><rect rx='6' width='120' height='36' fill='%23f0f0f0'/><text x='10' y='22' font-family='Arial' font-size='12' fill='%2380b1b9'>Central de Segurança</text></svg>" alt="Central de Segurança" />
+        </div>
+        <img class="logo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='36'><rect rx='6' width='120' height='36' fill='%23f6f6f6'/><text x='6' y='22' font-family='Arial' font-size='12' fill='%23999'>celepar</text></svg>" alt="celepar" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Máscara simples de CPF (apenas visual)
+    const cpfInput = document.getElementById('cpf');
+    cpfInput.addEventListener('input', e => {
+      let v = e.target.value.replace(/\D/g,'');
+      if(v.length > 11) v = v.slice(0,11);
+      v = v.replace(/(\d{3})(\d)/, '$1.$2');
+      v = v.replace(/(\d{3})\.(\d{3})(\d)/, '$1.$2.$3');
+      v = v.replace(/(\d{3})\.(\d{3})\.(\d{3})(\d)/, '$1.$2.$3-$4');
+      e.target.value = v;
+    });
+
+    // Gera nova "imagem" captcha (texto aleatório)
+    const captchaImage = document.getElementById('captchaImage');
+    const novaimagem = document.getElementById('novaimagem');
+    function gerarCaptcha(){
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let s = '';
+      for(let i=0;i<6;i++){
+        s += chars.charAt(Math.floor(Math.random()*chars.length)) + (i<5? ' ' : '');
+      }
+      captchaImage.textContent = s;
+    }
+    novaimagem.addEventListener('click', gerarCaptcha);
+    gerarCaptcha();
+
+    // Validação simples antes de avançar
+    document.getElementById('proximoBtn').addEventListener('click', async ()=>{
+      const cpf = cpfInput.value.replace(/\D/g,'');
+      const captcha = document.getElementById('captchaInput').value.replace(/\s/g,'').toUpperCase();
+      const currentCaptcha = captchaImage.textContent.replace(/\s/g,'');
+      const msg = document.getElementById('mensagem');
+      msg.style.display='none';
+
+      if(cpf.length !== 11){ msg.style.display='block'; msg.textContent='Informe um CPF válido (11 números).'; return; }
+      if(captcha.length === 0){ msg.style.display='block'; msg.textContent='Digite o texto da imagem (captcha).'; return; }
+      if(captcha !== currentCaptcha){ msg.style.display='block'; msg.textContent='Captcha incorreto. Tente novamente.'; gerarCaptcha(); return; }
+
+      // Aqui você pode fazer uma chamada ao backend/Firestore para verificar CPF
+      // Simulação de verificação com tempo de resposta
+      try{
+        // exemplo: const exists = await verificarCPFNoBanco(cpf);
+        const exists = true; // simulação
+        if(!exists){ msg.style.display='block'; msg.textContent='CPF não encontrado.'; return; }
+
+        // Se tudo ok, redireciona para a página de alteração de senha (pode ser /alterar-senha.html?cpf=...)
+        window.location.href = '/alterar-senha.html?cpf=' + cpf;
+      }catch(e){ msg.style.display='block'; msg.textContent='Erro ao verificar CPF. Tente novamente.'; }
+    });
+
+    document.getElementById('voltarBtn').addEventListener('click', ()=>{
+      window.history.back();
+    });
+
+    // Suporte para ouvir o captcha quando Ctrl pressionado (simulado)
+    document.addEventListener('keydown', function(e){
+      if(e.ctrlKey){ // simula leitura do captcha
+        e.preventDefault();
+        const text = captchaImage.textContent.replace(/\s/g,'');
+        const utter = new SpeechSynthesisUtterance(text.split('').join(' '));
+        speechSynthesis.speak(utter);
+      }
+    });
+  </script>
+</body>
+</html>
